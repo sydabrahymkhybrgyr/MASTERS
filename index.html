@@ -166,22 +166,125 @@ const LEVELS = ['آسان','متوسط','پیشرفته'];
 
 const DEFAULT_FAMILIES = [
   {
-    id:'pottery',c:'#A9552F',glyph:'س',name:'سفالگری',level:2,
+    id:'pottery', c:'#A9552F', glyph:'س', name:'سفالگری', level:2,
     objects:[
-      { name:'کوزه', materials:'گِل رس (حدود ۵۰۰ گرم)، آب، دوغاب، پارچهٔ نخی', tools:'سطح صاف، چنگال، اسفنج، کوره', activeMins:120, waitMins:1440, tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود.', steps:[{ title:'آماده‌سازی و طراحی', desc:'کاغذی بردارید و ابعاد کوزه را روی آن بکشید.', tools:'کاغذ، مداد', success:'گل یکدست', mistake:'حباب', time:'۱۵ دقیقه' },{ title:'ساخت پایه', desc:'گل را به شکل توپ درآورید و بکوبید.', tools:'دست', success:'تراز', mistake:'کج', time:'۱۰ دقیقه' }] }
+      { name:'کوزه سفالی', materials:'گِل رس (حدود ۵۰۰ گرم)، آب، دوغاب، پارچهٔ نخی', tools:'سطح صاف، چنگال، اسفنج، کوره', activeMins:120, waitMins:1440, tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود.', steps:[
+        { title:'آماده‌سازی و طراحی', desc:'کاغذی بردارید و ابعاد کوزه را روی آن بکشید تا دید کلی نسبت به فرم آن داشته باشید.', tools:'کاغذ، مداد', success:'گل یکدست', mistake:'حباب هوا', time:'۱۵ دقیقه' },
+        { title:'ساخت پایه', desc:'گل را به شکل توپ درآورید و روی سطح صاف بکوبید تا پایه کوزه شکل بگیرد.', tools:'دست، سطح صاف', success:'تراز بودن', mistake:'کج شدن', time:'۱۰ دقیقه' },
+        { title:'شکل‌دهی به بدنه', desc:'با استفاده از انگشتان و کمی آب، دیواره‌های کوزه را بالا ببرید.', tools:'دست، اسفنج خیس', success:'ضخامت یکسان', mistake:'نازک شدن بیش از حد', time:'۴۵ دقیقه' }
+      ] }
     ]
   },
-  { id:'basket', c:'#8A7233', glyph:'ب', name:'سبدبافی', level:1, objects:[{ name:'سبد نان', materials:'نی، آب', tools:'قیچی', activeMins:90, waitMins:0, tip:'نی را خیس کنید.', steps:[{title:'بافت',desc:'بافت سبد.',tools:'دست',success:'محکم',mistake:'شل',time:'۹۰ دقیقه'}] }] }
+  {
+    id:'basket', c:'#8A7233', glyph:'ب', name:'سبدبافی', level:1,
+    objects:[
+      { name:'سبد نان', materials:'نی یا ترکه‌های بید، آب', tools:'قیچی باغبانی، دستکش', activeMins:90, waitMins:0, tip:'نی‌ها را قبل از بافت چند ساعت در آب خیس کنید تا نرم شوند.', steps:[
+        { title:'بافت پایه', desc:'چند ترکه را به صورت ضربدری قرار داده و با ترکه نازک دور آن‌ها را ببافید.', tools:'دست', success:'محکم بودن', mistake:'شل بافتن', time:'۲۰ دقیقه' },
+        { title:'بافت دیواره', desc:'ترکه‌ها را یکی در میان از بالا و پایین رد کنید تا دیواره سبد بالا بیاید.', tools:'دست', success:'قرینه بودن', mistake:'نامنظمی', time:'۶۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'leather', c:'#5E3A24', glyph:'چ', name:'چرم‌دوزی', level:2,
+    objects:[
+      { name:'جاکلیدی چرمی', materials:'چرم طبیعی (ضخامت ۲ میلی‌متر)، نخ موم‌اندود، حلقه فلزی', tools:'سوزن چرم، پانچ (سنبه)، چکش، قالب', activeMins:60, waitMins:0, tip:'قبل از دوخت، حتماً لبه‌های چرم را با سنباده نرم کنید.', steps:[
+        { title:'برش الگو', desc:'الگوی جاکلیدی را روی چرم گذاشته و با کاتر دقیق برش بزنید.', tools:'کاتر، الگو', success:'لبه‌های صاف', mistake:'پارگی چرم', time:'۱۵ دقیقه' },
+        { title:'سوراخ‌کاری', desc:'با استفاده از پانچ و چکش، سوراخ‌های دوخت را با فاصله یکسان ایجاد کنید.', tools:'پانچ، چکش', success:'فاصله یکسان', mistake:'سوراخ نامرتب', time:'۱۵ دقیقه' },
+        { title:'دوخت لبه‌ها', desc:'با نخ موم‌اندود و دوخت زین (Saddle Stitch) دو قطعه را به هم بدوزید.', tools:'سوزن، نخ', success:'دوخت یکدست', mistake:'گره خوردن نخ', time:'۳۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'macrame', c:'#C28A5B', glyph:'م', name:'مکرومه‌بافی', level:1,
+    objects:[
+      { name:'آویز گلدان', materials:'نخ پنبه‌ای (کوتون) به طول ۴ متر (۴ رشته)، حلقه چوبی', tools:'قیچی، شانه', activeMins:45, waitMins:0, tip:'برای اینکه انتهای نخ‌ها باز نشود، با فندک کمی حرارت دهید.', steps:[
+        { title:'گره شروع', desc:'نخ‌ها را از حلقه چوبی رد کرده و گره کوهی (Lark\'s Head Knot) بزنید.', tools:'دست', success:'گره‌های مرتب', mistake:'نامساوی بودن نخ‌ها', time:'۵ دقیقه' },
+        { title:'گره مربعی', desc:'با استفاده از ۴ رشته، گره مربعی بزنید تا بدنه آویز شکل بگیرد.', tools:'دست', success:'گره‌های یکدست', mistake:'شل بستن گره‌ها', time:'۳۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'origami', c:'#E5A93C', glyph:'ک', name:'کاغذ و اوریگامی', level:1,
+    objects:[
+      { name:'درنا (پرنده صلح)', materials:'کاغذ رنگی مربعی (۱۵x۱۵)', tools:'دست، سطح صاف', activeMins:15, waitMins:0, tip:'تا کردن‌ها را با ناخن روی کاغذ خوب فشار دهید تا خطوط تیز شوند.', steps:[
+        { title:'تبدیل به مثلث', desc:'کاغذ مربعی را از قطر تا بزنید تا یک مثلث ایجاد شود.', tools:'دست', success:'دقیق تا شدن', mistake:'کج تا شدن', time:'۲ دقیقه' },
+        { title:'ساخت بال‌ها', desc:'دو لبه بالایی را به سمت خط مرکزی تا بزنید.', tools:'دست', success:'تقارن', mistake:'نامتقارن بودن', time:'۵ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'felt', c:'#C0392B', glyph:'ن', name:'نمددوزی', level:1,
+    objects:[
+      { name:'عروسک نمدی', materials:'پارچه نمدی رنگی، پنبه (برای الیاف داخل)، نخ', tools:'سوزن، قیچی، الگو', activeMins:80, waitMins:0, tip:'از کوک‌های ریز برای دوخت استفاده کنید تا الیاف بیرون نزند.', steps:[
+        { title:'برش و دوخت', desc:'الگو را برش زده و دو لایه نمد را با کوک زیگزاگ به هم بدوزید.', tools:'سوزن، نخ', success:'کوک‌های ریز', mistake:'کوک درشت', time:'۴۰ دقیقه' },
+        { title:'پر کردن', desc:'قبل از بستن کامل، عروسک را با پنبه پر کنید.', tools:'پنبه', success:'پر شدن یکدست', mistake:'برآمدگی', time:'۱۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'embroidery', c:'#2980B9', glyph:'گ', name:'گلدوزی', level:3,
+    objects:[
+      { name:'گلدوزی روی دستمال', materials:'پارچه کتان، نخ ابریشم یا پنبه رنگی، کارگاه (حلقه) گلدوزی', tools:'سوزن گلدوزی، قیچی', activeMins:180, waitMins:0, tip:'پارچه را در کارگاه کاملاً محکم کنید تا نخ‌ها کشیده نشوند.', steps:[
+        { title:'انتقال طرح', desc:'طرح را با کاغذ کاربن روی پارچه منتقل کنید.', tools:'کاربن، مداد', success:'واضح بودن طرح', mistake:'محو بودن', time:'۱۵ دقیقه' },
+        { title:'دوخت پایه', desc:'دوخت‌های ساده (Running Stitch) را برای حاشیه‌ها انجام دهید.', tools:'سوزن', success:'منظم بودن', mistake:'گره خوردن', time:'۶۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'mosaic', c:'#16A085', glyph:'ع', name:'معرق‌کاری', level:3,
+    objects:[
+      { name:'تابلو معرق چوب', materials:'چوب‌های رنگی، چسب چوب، تخته سه‌لا', tools:'اره مویی، سنباده، قلم‌مو', activeMins:200, waitMins:120, tip:'سنباده زدن در پایان کار باعث می‌شود سطح تابلو صاف و براق شود.', steps:[
+        { title:'برش قطعات', desc:'طرح را روی چوب‌ها منتقل کرده و با اره مویی برش دهید.', tools:'اره مویی', success:'برش دقیق', mistake:'شکستن چوب', time:'۹۰ دقیقه' },
+        { title:'چسباندن', desc:'قطعات را مانند پازل روی تخته سه‌لا چیده و با چسب محکم کنید.', tools:'چسب چوب', success:'بدون فاصله', mistake:'باقی ماندن چسب', time:'۶۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'woodcarving', c:'#7F8C8D', glyph:'و', name:'منبت‌کاری', level:3,
+    objects:[
+      { name:'جعبه چوبی منبت', materials:'چوب گردو یا راش، واکس چوب', tools:'مغار (اسکنه)، چکش چوبی', activeMins:150, waitMins:0, tip:'همیشه در جهت الیاف چوب مغار بزنید تا چوب نشکند.', steps:[
+        { title:'طراحی', desc:'طرح مورد نظر را روی چوب بکشید.', tools:'مداد', success:'طرح واضح', mistake:'طرح نامناسب', time:'۱۵ دقیقه' },
+        { title:'کنده‌کاری', desc:'با مغارهای مختلف طرح را از سطح چوب جدا کنید.', tools:'مغار، چکش', success:'عمق یکسان', mistake:'کنده شدن اضافی', time:'۱۲۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'engraving', c:'#8E44AD', glyph:'ق', name:'قلم‌زنی', level:2,
+    objects:[
+      { name:'قلم‌زنی روی مس', materials:'ورق مس، موم', tools:'قلم فلزکاری، چراغ گاز', activeMins:120, waitMins:60, tip:'موم را حتماً روی شعله غیر مستقیم ذوب کنید.', steps:[
+        { title:'پوشش موم', desc:'ورق مس را با لایه‌ای از موم بپوشانید.', tools:'موم', success:'پوشش یکدست', mistake:'نازک بودن', time:'۲۰ دقیقه' },
+        { title:'قلم‌زنی', desc:'طرح را روی موم حکاکی کرده و با اسید یا قلم فلزی کار کنید.', tools:'قلم', success:'خطوط صاف', mistake:'خراشیدگی', time:'۶۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'knitting', c:'#D35400', glyph:'ب', name:'بافتنی', level:2,
+    objects:[
+      { name:'شال گردن بافت', materials:'نخ کاموا (۲ کلاف)، میل بافتنی', tools:'میل بافتنی', activeMins:300, waitMins:0, tip:'قبل از شروع بافت اصلی، یک نمونه کوچک ببافید تا تعداد دانه‌ها مشخص شود.', steps:[
+        { title:'سرانداختن دانه‌ها', desc:'با میل، ۳۰ دانه روی میل بیندازید.', tools:'میل', success:'دانه‌های یکسان', mistake:'سفت/شل بودن', time:'۱۵ دقیقه' },
+        { title:'بافت رکن', desc:'ردیف‌های رکن (دانه‌های زیر و رو) را تا طول دلخواه ببافید.', tools:'میل', success:'یکدستی', mistake:'اضافه شدن دانه', time:'۲۵۰ دقیقه' }
+      ] }
+    ]
+  },
+  {
+    id:'jewelry', c:'#BDC3C7', glyph:'ز', name:'زیورآلات دست‌ساز', level:2,
+    objects:[
+      { name:'دستبند مهره‌ای', materials:'مهره‌های سنگی، نخ کشی، بست فلزی', tools:'قیچی، انبردست', activeMins:30, waitMins:0, tip:'نخ را محکم بکشید تا دستبند شل نشود.', steps:[
+        { title:'چیدن مهره‌ها', desc:'مهره‌ها را به ترتیب دلخواه روی نخ بچینید.', tools:'دست', success:'ترتیب زیبا', mistake:'نخ گره خورده', time:'۱۵ دقیقه' },
+        { title:'بستن بست', desc:'دو انتهای نخ را به بست فلزی وصل کنید.', tools:'انبردست', success:'محکم بودن بست', mistake:'شل بودن', time:'۱۵ دقیقه' }
+      ] }
+    ]
+  }
 ];
 
 let APP_DATA = { 
-  families: STORE.get('funar.families.v1', null) || JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
+  families: STORE.get('funar.families.v2', null) || JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
   settings: STORE.get('funar.settings.v1', null) || { webLink: 'https://persian-mobile-game-uwt6.bolt.host', instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', adminPin: '1234', soundOn: true },
   tickets: STORE.get('funar.tickets.v1', null) || []
 };
 
 function saveData() {
-  STORE.set('funar.families.v1', APP_DATA.families);
+  STORE.set('funar.families.v2', APP_DATA.families);
   STORE.set('funar.settings.v1', APP_DATA.settings);
   STORE.set('funar.tickets.v1', APP_DATA.tickets);
 }
@@ -873,7 +976,7 @@ function render() {
   if (state.view === 'family') html = viewFamily(state.fam); else if (state.view === 'lesson') html = viewLesson(state.fam, state.oi); else if (state.view === 'progress') html = viewProgress(); else if (state.view === 'search') html = viewSearch(); else if (state.view === 'settings') html = viewSettings(); else if (state.view === 'admin') html = viewAdmin(); else html = viewHome();
   app.innerHTML = html;
 
-  // --- تغییر جدید: مدیریت نمایش منوی پایین ادمین و کاربر ---
+  // --- مدیریت نمایش منوی پایین ادمین و کاربر ---
   const isAdmin = state.view === 'admin';
   const userNav = document.getElementById('user-bottom-nav');
   const adminNav = document.getElementById('admin-bottom-nav');
@@ -1118,11 +1221,9 @@ document.getElementById('tipAsk').addEventListener('click', () => { openSheet();
 document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); const input = document.getElementById('ask'); const v = input.value; if (!v.trim()) return; input.value = ''; askBot(v); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 
-// --- تغییر جدید: مدیریت تغییر مسیرها با در نظر گرفتن وضعیت پنل ادمین ---
 window.addEventListener('hashchange', () => { 
   const prevView = state.view;
   state = parseHash(); 
-  // اگر از بیرون وارد پنل ادمین شدیم، پنل را روی حالت داشبورد ریست کنیم
   if (state.view === 'admin' && prevView !== 'admin') {
     adminTab = 'dashboard';
     editingFamily = null;
