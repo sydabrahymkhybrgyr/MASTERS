@@ -68,8 +68,10 @@
 
 <footer class="wrap foot" id="app-footer"></footer>
 
+<!-- منوی پایین (شامل دو بخش کاربر و ادمین) -->
 <nav class="bottom" aria-label="ناوبری اصلی">
-  <div class="bottom-in">
+  <!-- منوی کاربر عادی -->
+  <div class="bottom-in" id="user-bottom-nav">
     <a href="#/" data-go="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
       <span>خانه</span>
@@ -83,6 +85,26 @@
       <span>پیشرفت</span>
     </a>
     <a href="#/settings" data-go="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>تنظیمات</span>
+    </a>
+  </div>
+
+  <!-- منوی ادمین (به صورت پیش‌فرض مخفی است) -->
+  <div class="bottom-in" id="admin-bottom-nav" style="display: none;">
+    <a href="#/admin" data-act="adminTab" data-tab="dashboard" onclick="event.preventDefault()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>داشبورد</span>
+    </a>
+    <a href="#/admin" data-act="adminTab" data-tab="content" onclick="event.preventDefault()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>محتوا</span>
+    </a>
+    <a href="#/admin" data-act="adminTab" data-tab="images" onclick="event.preventDefault()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span>تصاویر</span>
+    </a>
+    <a href="#/admin" data-act="adminTab" data-tab="settings" onclick="event.preventDefault()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>تنظیمات</span>
     </a>
@@ -850,8 +872,31 @@ function render() {
   const app = document.getElementById('app'); let html = '';
   if (state.view === 'family') html = viewFamily(state.fam); else if (state.view === 'lesson') html = viewLesson(state.fam, state.oi); else if (state.view === 'progress') html = viewProgress(); else if (state.view === 'search') html = viewSearch(); else if (state.view === 'settings') html = viewSettings(); else if (state.view === 'admin') html = viewAdmin(); else html = viewHome();
   app.innerHTML = html;
+
+  // --- تغییر جدید: مدیریت نمایش منوی پایین ادمین و کاربر ---
+  const isAdmin = state.view === 'admin';
+  const userNav = document.getElementById('user-bottom-nav');
+  const adminNav = document.getElementById('admin-bottom-nav');
+  if (userNav && adminNav) {
+    userNav.style.display = isAdmin ? 'none' : 'flex';
+    adminNav.style.display = isAdmin ? 'flex' : 'none';
+  }
+
   document.getElementById('tipText').textContent = hintFor(); document.getElementById('progressBadge').textContent = faNum(totalDone()) + ' درس کامل';
-  document.querySelectorAll('.bottom a').forEach(a => { const t = a.dataset.go; const active = (t === 'home' && ['home','family','lesson'].includes(state.view)) || (t === 'search' && state.view === 'search') || (t === 'progress' && state.view === 'progress') || (t === 'settings' && state.view === 'settings'); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  
+  document.querySelectorAll('.bottom a').forEach(a => { 
+    a.removeAttribute('aria-current');
+    if (isAdmin) {
+      if (a.dataset.tab && a.dataset.tab === adminTab) {
+        a.setAttribute('aria-current', 'page');
+      }
+    } else {
+      const t = a.dataset.go; 
+      const active = (t === 'home' && ['home','family','lesson'].includes(state.view)) || (t === 'search' && state.view === 'search') || (t === 'progress' && state.view === 'progress') || (t === 'settings' && state.view === 'settings'); 
+      if (active) a.setAttribute('aria-current', 'page'); 
+    }
+  });
+
   const q = document.getElementById('q');
   if (q) {
     if (state.view === 'search') { const hits = document.getElementById('hits'); if (hits) hits.textContent = faNum((resultsHtml(state.q).match(/class="res"/g) || []).length) + ' نتیجه'; }
@@ -1072,7 +1117,20 @@ document.getElementById('scrim').addEventListener('click', closeSheet);
 document.getElementById('tipAsk').addEventListener('click', () => { openSheet(); askBot(hintFor()); });
 document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); const input = document.getElementById('ask'); const v = input.value; if (!v.trim()) return; input.value = ''; askBot(v); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
-window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
+
+// --- تغییر جدید: مدیریت تغییر مسیرها با در نظر گرفتن وضعیت پنل ادمین ---
+window.addEventListener('hashchange', () => { 
+  const prevView = state.view;
+  state = parseHash(); 
+  // اگر از بیرون وارد پنل ادمین شدیم، پنل را روی حالت داشبورد ریست کنیم
+  if (state.view === 'admin' && prevView !== 'admin') {
+    adminTab = 'dashboard';
+    editingFamily = null;
+    editingObject = null;
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' }); 
+  render(); 
+});
 
 try {
   state = parseHash(); 
